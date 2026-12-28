@@ -1,6 +1,21 @@
-# SQL traps: predict the output
+# SQL traps: predict the output, then compare 6 databases
 
 Short SQL queries that look obvious and often aren't. Read the query, guess the result, then open the answer.
+
+**New: the same SQL on 6 databases.** We ran 39 queries on PostgreSQL, MySQL, SQLite, DuckDB, Spark and ClickHouse with the same data, and 20 of them don't behave the same everywhere. [See all 20, with a tested version that works on all 6 for 16 of them](DATABASES.md).
+
+| Query | PostgreSQL | MySQL | SQLite | DuckDB | Spark | ClickHouse |
+|---|---|---|---|---|---|---|
+| Who has never ordered? (`LEFT JOIN ... IS NULL`) | Meera | Meera | Meera | Meera | Meera | nobody |
+| Top row of `ORDER BY amount DESC` | the NULL | 2300 | 2300 | 2300 | 2300 | 2300 |
+| `5 / 2` | 2 | 2.5 | 2 | 2.5 | 2.5 | 2.5 |
+| `10 / 0` | error | NULL | NULL | infinity | error | infinity |
+| `CONCAT('Sara', '-', NULL)` | Sara- | NULL | Sara- | Sara- | NULL | NULL |
+| `city = 'pune'` when the row says Pune | no match | match | no match | no match | no match | no match |
+
+Default settings, tested on 28 December 2026. Versions and limits are in [DATABASES.md](DATABASES.md).
+
+## The 21 traps
 
 Everything runs on two tiny tables (7 customers, 12 orders), so you can check each answer by eye. The answers below are real PostgreSQL output, not typed by hand.
 
@@ -824,6 +839,15 @@ ORDER BY s.spent DESC;
 </details>
 
 More on this: [SQL Query Visualizer](https://teachtrails.com/tools/sql-visualizer/)
+
+## Run it on 6 databases
+
+```bash
+python3 compare/run.py postgresql   # also: mysql, clickhouse (Docker), sqlite, duckdb, spark
+python3 compare/report.py           # checks the results and writes DATABASES.md
+```
+
+The rows each database returned are saved in [compare/results](compare/results).
 
 ## Spotted a mistake?
 
