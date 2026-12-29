@@ -15,6 +15,8 @@ Short SQL queries that look obvious and often aren't. Read the query, guess the 
 
 Default settings, tested on 28 December 2026. Versions and limits are in [DATABASES.md](DATABASES.md).
 
+**PySpark too:** [15 PySpark traps](PYSPARK.md), run on Spark 4.0.1. Three of them stop the job in Spark 4 where ANSI mode off gives you NULL or a wrong number.
+
 ## The 21 traps
 
 Everything runs on two tiny tables (7 customers, 12 orders), so you can check each answer by eye. The answers below are real PostgreSQL output, not typed by hand.

@@ -1,0 +1,232 @@
+{
+ "spark": "4.0.1",
+ "ansi_default": "true",
+ "results": {
+  "not_equal_null": {
+   "trap": [
+    [
+     "Ravi"
+    ],
+    [
+     "Imran"
+    ]
+   ],
+   "fixed": [
+    [
+     "Ravi"
+    ],
+    [
+     "Sara"
+    ],
+    [
+     "Imran"
+    ]
+   ]
+  },
+  "not_isin_null": {
+   "trap": 0,
+   "fixed": 2
+  },
+  "left_join_filter": {
+   "trap": 1,
+   "fixed": 4
+  },
+  "running_total_ties": {
+   "trap": [
+    [
+     "2026-12-01",
+     100,
+     100
+    ],
+    [
+     "2026-12-02",
+     50,
+     220
+    ],
+    [
+     "2026-12-02",
+     70,
+     220
+    ],
+    [
+     "2026-12-03",
+     30,
+     250
+    ]
+   ],
+   "fixed": [
+    [
+     "2026-12-01",
+     100,
+     100
+    ],
+    [
+     "2026-12-02",
+     50,
+     150
+    ],
+    [
+     "2026-12-02",
+     70,
+     220
+    ],
+    [
+     "2026-12-03",
+     30,
+     250
+    ]
+   ]
+  },
+  "last_in_window": {
+   "trap": [
+    [
+     "2026-12-01",
+     100,
+     100
+    ],
+    [
+     "2026-12-03",
+     30,
+     30
+    ]
+   ],
+   "fixed": [
+    [
+     "2026-12-01",
+     100,
+     30
+    ],
+    [
+     "2026-12-03",
+     30,
+     30
+    ]
+   ]
+  },
+  "union_by_position": {
+   "trap": [
+    [
+     "Asha",
+     "Pune"
+    ],
+    [
+     "Delhi",
+     "Ravi"
+    ]
+   ],
+   "fixed": [
+    [
+     "Asha",
+     "Pune"
+    ],
+    [
+     "Ravi",
+     "Delhi"
+    ]
+   ]
+  },
+  "bad_cast": {
+   "default": "error: CAST_INVALID_INPUT",
+   "ansi_off": [
+    [
+     12
+    ],
+    [
+     null
+    ]
+   ],
+   "fixed": [
+    [
+     12
+    ],
+    [
+     null
+    ]
+   ]
+  },
+  "divide_by_zero": {
+   "default": "error: DIVIDE_BY_ZERO",
+   "ansi_off": [
+    [
+     null
+    ]
+   ],
+   "fixed": [
+    [
+     null
+    ]
+   ]
+  },
+  "int_overflow": {
+   "default": "error: ARITHMETIC_OVERFLOW",
+   "ansi_off": [
+    [
+     -2147483648
+    ]
+   ],
+   "fixed": [
+    [
+     2147483648
+    ]
+   ]
+  },
+  "explode_drops_rows": {
+   "trap": [
+    [
+     1,
+     "sql"
+    ],
+    [
+     1,
+     "spark"
+    ]
+   ],
+   "fixed": [
+    [
+     1,
+     "sql"
+    ],
+    [
+     1,
+     "spark"
+    ],
+    [
+     2,
+     null
+    ],
+    [
+     3,
+     null
+    ]
+   ]
+  },
+  "count_distinct_null": {
+   "countDistinct": 3,
+   "distinct_count": 4
+  },
+  "count_column": {
+   "count_star": 4,
+   "count_amount": 3,
+   "avg": 500.0,
+   "avg_null_as_0": 375.0
+  },
+  "rounding": {
+   "F_round": [
+    [
+     3.0,
+     2.0
+    ]
+   ],
+   "python_round": 2
+  },
+  "broadcast_wrong_side": {
+   "left_join_hint_on_left": "SortMergeJoin",
+   "left_join_hint_on_right": "BroadcastHashJoin",
+   "full_join_hint": "SortMergeJoin"
+  },
+  "null_keys_join": {
+   "trap": 1,
+   "fixed": 2
+  }
+ }
+}
