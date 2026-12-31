@@ -1,0 +1,198 @@
+{
+ "dbt": "1.12.7",
+ "dbt_duckdb": "1.11.1",
+ "duckdb": "2.0.1",
+ "traps": {
+  "null_tests": {
+   "trap": [
+    "1 of 5 OK created sql view model main.c ........................................ [OK in 0.10s]",
+    "2 of 5 OK created sql view model main.m ........................................ [OK in 0.01s]",
+    "3 of 5 PASS accepted_values_m_status__paid__open ............................... [PASS in 0.03s]",
+    "4 of 5 PASS relationships_m_customer_id__id__ref_c_ ............................ [PASS in 0.03s]",
+    "5 of 5 PASS unique_m_id ........................................................ [PASS in 0.02s]",
+    "Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5"
+   ],
+   "fixed": [
+    "1 of 6 OK created sql view model main.c ........................................ [OK in 0.11s]",
+    "2 of 6 OK created sql view model main.m ........................................ [OK in 0.02s]",
+    "3 of 6 PASS accepted_values_m_status__paid__open ............................... [PASS in 0.02s]",
+    "4 of 6 FAIL 2 not_null_m_id .................................................... [FAIL 2 in 0.01s]",
+    "5 of 6 PASS relationships_m_customer_id__id__ref_c_ ............................ [PASS in 0.02s]",
+    "6 of 6 PASS unique_m_id ........................................................ [PASS in 0.01s]",
+    "Completed with 1 error, 0 partial successes, and 0 warnings:",
+    "Done. PASS=5 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6"
+   ]
+  },
+  "twice": {
+   "trap": [
+    [
+     "1",
+     "100",
+     "2026-12-01"
+    ],
+    [
+     "2",
+     "200",
+     "2026-12-02"
+    ],
+    [
+     "2",
+     "200",
+     "2026-12-02"
+    ],
+    [
+     "2",
+     "200",
+     "2026-12-02"
+    ]
+   ],
+   "fixed": [
+    [
+     "1",
+     "100",
+     "2026-12-01"
+    ],
+    [
+     "2",
+     "200",
+     "2026-12-02"
+    ]
+   ]
+  },
+  "null_key": {
+   "trap": [
+    [
+     "1",
+     "100",
+     "2026-12-01"
+    ],
+    [
+     "None",
+     "50",
+     "2026-12-02"
+    ],
+    [
+     "None",
+     "50",
+     "2026-12-02"
+    ],
+    [
+     "None",
+     "50",
+     "2026-12-02"
+    ]
+   ]
+  },
+  "deleted_inc": {
+   "trap": [
+    [
+     "1",
+     "100",
+     "2026-12-01"
+    ],
+    [
+     "2",
+     "200",
+     "2026-12-02"
+    ]
+   ]
+  },
+  "snapshot_delete": {
+   "trap": [
+    [
+     "1",
+     "Pune",
+     "True"
+    ],
+    [
+     "2",
+     "Delhi",
+     "True"
+    ]
+   ],
+   "fixed": [
+    [
+     "1",
+     "Pune",
+     "True"
+    ],
+    [
+     "2",
+     "Delhi",
+     "False"
+    ]
+   ]
+  },
+  "snapshot_between": {
+   "trap": [
+    [
+     "1",
+     "Pune",
+     "False"
+    ],
+    [
+     "1",
+     "Mumbai",
+     "True"
+    ],
+    [
+     "2",
+     "Delhi",
+     "True"
+    ]
+   ]
+  },
+  "not_in": {
+   "run_then_test": [
+    "1 of 1 FAIL 1 unique_stg_id .................................................... [FAIL 1 in 0.04s]",
+    "Completed with 1 error, 0 partial successes, and 0 warnings:",
+    "Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1"
+   ],
+   "revenue_after_run": [
+    [
+     "200"
+    ]
+   ],
+   "build": [
+    "1 of 3 OK created sql view model main.stg ...................................... [OK in 0.05s]",
+    "2 of 3 FAIL 1 unique_stg_id .................................................... [FAIL 1 in 0.03s]",
+    "3 of 3 SKIP relation main.revenue .............................................. [SKIP]",
+    "Completed with 1 error, 0 partial successes, and 0 warnings:",
+    "Done. PASS=1 WARN=0 ERROR=1 SKIP=1 NO-OP=0 REUSED=0 TOTAL=3"
+   ],
+   "table_after_build": [
+    [
+     "0"
+    ]
+   ]
+  },
+  "view_change": {
+   "trap": [
+    "id",
+    "amount"
+   ],
+   "log": [
+    "1 of 1 OK created sql incremental model main.m ................................. [OK in 0.12s]",
+    "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1"
+   ],
+   "trap_rows": [
+    [
+     "1",
+     "110"
+    ]
+   ],
+   "fixed": [
+    [
+     "1",
+     "110",
+     "10"
+    ]
+   ],
+   "fixed_cols": [
+    "id",
+    "amount",
+    "tip"
+   ]
+  }
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "spark": "4.0.1",
+ "delta": "4.0.0",
+ "traps": {
+  "merge_null_key": {
+   "trap": [
+    [
+     null,
+     "Delhi",
+     3
+    ],
+    [
+     1,
+     "Pune",
+     1
+    ]
+   ],
+   "fixed": [
+    [
+     null,
+     "Delhi",
+     1
+    ],
+    [
+     1,
+     "Pune",
+     1
+    ]
+   ]
+  },
+  "late_event": {
+   "trap": [
+    [
+     1,
+     "Pune",
+     10
+    ]
+   ],
+   "fixed": [
+    [
+     1,
+     "Mumbai",
+     20
+    ]
+   ]
+  },
+  "overwrite_one_day": {
+   "trap": [
+    [
+     "12-02",
+     25
+    ]
+   ],
+   "fixed": [
+    [
+     "12-01",
+     10
+    ],
+    [
+     "12-02",
+     25
+    ],
+    [
+     "12-03",
+     30
+    ]
+   ]
+  },
+  "vacuum_time_travel": {
+   "before": [
+    [
+     3
+    ]
+   ],
+   "refused": "error: requirement failed: Are you sure you would like to vacuum files with such a low retention period? If you have",
+   "after": "error: FileNotFoundException: File ",
+   "history": [
+    [
+     4,
+     "VACUUM END"
+    ],
+    [
+     3,
+     "VACUUM START"
+    ],
+    [
+     2,
+     "DELETE"
+    ],
+    [
+     1,
+     "WRITE"
+    ],
+    [
+     0,
+     "CREATE TABLE"
+    ]
+   ],
+   "restore": "error: Not all files from version 1 are available in file system."
+  },
+  "check_constraint": {
+   "add_with_null": "error: DELTA_NEW_CHECK_CONSTRAINT_VIOLATION",
+   "add_clean": "no error",
+   "insert_null": "error: DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint pos (amount > 0) violated by row with values:",
+   "insert_negative": "error: DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint pos (amount > 0) violated by row with values:",
+   "rows": [
+    [
+     1,
+     100
+    ]
+   ]
+  },
+  "insert_by_position": {
+   "trap": [
+    [
+     "Pune",
+     "Asha"
+    ]
+   ],
+   "fixed": [
+    [
+     "Asha",
+     "Pune"
+    ]
+   ]
+  },
+  "append_string": {
+   "numeric": "error: DELTA_FAILED_TO_MERGE_FIELDS",
+   "text": "error: DELTA_FAILED_TO_MERGE_FIELDS",
+   "extra": "error: _LEGACY_ERROR_TEMP_DELTA_0007",
+   "missing": "no error",
+   "rows": [
+    [
+     4,
+     null
+    ]
+   ]
+  },
+  "deletion_vectors": {
+   "false": {
+    "mb_before": 70.1,
+    "new_files": 1,
+    "new_mb": 70.0,
+    "op": [
+     "DELETE",
+     {
+      "numDeletionVectorsUpdated": "0",
+      "numAddedFiles": "1",
+      "numDeletionVectorsRemoved": "0",
+      "numRemovedFiles": "1",
+      "numRemovedBytes": "70111762",
+      "numCopiedRows": "999999",
+      "numDeletionVectorsAdded": "0",
+      "numAddedChangeFiles": "0",
+      "numDeletedRows": "1",
+      "numAddedBytes": "69976195"
+     }
+    ]
+   },
+   "true": {
+    "mb_before": 70.1,
+    "new_files": 0,
+    "new_mb": 0.0,
+    "op": [
+     "DELETE",
+     {
+      "numDeletionVectorsUpdated": "0",
+      "numAddedFiles": "0",
+      "numDeletionVectorsRemoved": "0",
+      "numRemovedFiles": "0",
+      "numRemovedBytes": "0",
+      "numCopiedRows": "0",
+      "numDeletionVectorsAdded": "1",
+      "numAddedChangeFiles": "0",
+      "numDeletedRows": "1",
+      "numAddedBytes": "0"
+     }
+    ]
+   },
+   "bin_bytes": [
+    43
+   ]
+  },
+  "maintenance": {
+   "30 appends": {
+    "table_files": 30,
+    "table_mb": 8.8,
+    "disk_files": 30,
+    "disk_mb": 8.8
+   },
+   "OPTIMIZE": {
+    "table_files": 1,
+    "table_mb": 8.6,
+    "disk_files": 31,
+    "disk_mb": 17.4
+   },
+   "VACUUM (7 days)": {
+    "table_files": 1,
+    "table_mb": 8.6,
+    "disk_files": 31,
+    "disk_mb": 17.4
+   },
+   "VACUUM 0 hours": {
+    "table_files": 1,
+    "table_mb": 8.6,
+    "disk_files": 1,
+    "disk_mb": 8.6
+   }
+  }
+ }
+}
